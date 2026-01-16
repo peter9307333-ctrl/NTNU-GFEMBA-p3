@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Is Beauty (WIB) 國際芳療學校 | 台灣分校</title>
+    <meta name="description" content="針對美業市場飽和痛點，透過國際證照教育協助美容、SPA、醫美業者進行產業升級的 B2B 創新模式。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1A1A1A', // Jet Black
+                        secondary: '#8C9890', // Sage Grey
+                        accent: '#C5B396', // Sand/Gold
+                        surface: '#F9F9F7', // Warm White
+                        highlight: '#F5F2EA', // Soft Beige
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    letterSpacing: {
+                        widest: '0.2em', 
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '22': '5.5rem',
+                    },
+                    transitionDuration: {
+                        '2000': '2000ms',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F9F9F7;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Optimized Page Switching Logic */
+        .page-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px); /* Slide up effect */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .page-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Link Active State - Gray Text, Accent Underline */
+        .nav-btn.active {
+            color: #6B7280; /* Gray-500 */
+            font-weight: 600;
+            border-bottom: 2px solid #C5B396; /* Accent Color Underline */
+        }
+
+        /* Flip Card Styles */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 320px; /* Fixed height for consistency */
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 0.5rem; /* Rounded-sm equivalent */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .flip-card-front {
+            background-color: white;
+            border: 1px solid #f3f4f6;
+        }
+        .flip-card-back {
+            background-color: #1A1A1A; /* Primary Color */
+            color: white;
+            transform: rotateY(180deg);
+            border: 1px solid #1A1A1A;
+        }
+        
+        /* 圖片懸停緩慢縮放 */
+        .zoom-wrapper {
+            overflow: hidden;
+            display: block;
+        }
+        .zoom-wrapper img, .zoom-wrapper video {
+            transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+        .zoom-wrapper:hover img, .zoom-wrapper:hover video {
+            transform: scale(1.05); /* Subtler zoom for elegance */
+        }
+
+        /* 跑馬燈 */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Modal Animation */
+        .modal {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .modal.hidden .modal-content {
+            transform: scale(0.95) translateY(10px);
+        }
+
+        /* CSS Pie Chart */
+        .pie-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1A1A1A 0% 40%, 
+                #8C9890 40% 65%, 
+                #C5B396 65% 85%, 
+                #9CA3AF 85% 100%
+            );
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pie-chart::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #F9F9F7;
+        }
+
+        /* Faculty Carousel - Hide Scrollbar but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#F9F9F7]/95 backdrop-blur border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-[1920px] mx-auto px-6 md:px-12 h-20 flex justify-between items-center">
+            <!-- Logo Section -->
+            <a href="javascript:void(0)" onclick="switchPage('p-home', this)" class="z-50 flex items-center gap-2 cursor-pointer group">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-serif font-medium tracking-tight group-hover:text-secondary transition-colors">WIB.</span>
+                    <span class="text-xs font-sans tracking-widest uppercase text-gray-500 mt-1">Taiwan</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex space-x-6 text-xs font-medium tracking-widest text-gray-500">
+                <!-- Nav Items Simplified & Color Updated -->
+                <!-- Removed 'hover:text-black', Added 'hover:text-accent' -->
+                <!-- Updated 'Vision' to '關於 WIB' -->
+                <button onclick="switchPage('p-vision', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">關於 WIB</button>
+                <button onclick="switchPage('p-analysis-solution', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">市場洞察</button>
+                <button onclick="switchPage('p-empowerment', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">專業賦能</button>
+                <button onclick="switchPage('p-roadmap', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">發展藍圖</button>
+                <button onclick="switchPage('p-business', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">商業模式</button>
+                <button onclick="switchPage('p-invest', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">募資計畫</button>
+                <button onclick="switchPage('p-team', this)" class="nav-btn hover:text-accent transition-colors duration-300 py-7 border-b-2 border-transparent">核心團隊</button>
+            </div>
+
+            <button onclick="openModal()" class="hidden md:block border border-gray-300 px-6 py-2 text-xs uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-500">
+                聯絡我們
+            </button>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden z-50 p-2 space-y-1.5 group cursor-pointer">
+                <div class="w-6 h-px bg-black transition-all group-hover:w-4 ml-auto"></div>
+                <div class="w-6 h-px bg-black transition-all"></div>
+                <div class="w-6 h-px bg-black transition-all group-hover:w-4 ml-auto"></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#F9F9F7] z-40 hidden flex-col justify-center items-center opacity-0 transition-opacity duration-500">
+        <div class="flex flex-col space-y-4 text-center font-serif text-2xl">
+            <button onclick="switchPage('p-vision')" class="mobile-link text-gray-800 hover:text-secondary italic">關於 WIB</button>
+            <button onclick="switchPage('p-analysis-solution')" class="mobile-link text-gray-800 hover:text-secondary italic">市場洞察</button>
+            <button onclick="switchPage('p-empowerment')" class="mobile-link text-gray-800 hover:text-secondary italic">專業賦能</button>
+            <button onclick="switchPage('p-roadmap')" class="mobile-link text-gray-800 hover:text-secondary italic">發展藍圖</button>
+            <button onclick="switchPage('p-business')" class="mobile-link text-gray-800 hover:text-secondary italic">商業模式</button>
+            <button onclick="switchPage('p-invest')" class="mobile-link text-gray-800 hover:text-secondary italic">募資計畫</button>
+            <button onclick="switchPage('p-team')" class="mobile-link text-gray-800 hover:text-secondary italic">核心團隊</button>
+            <button onclick="openModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="text-secondary italic mt-4">聯絡我們</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow pt-20">
+
+        <!-- PAGE: HOME -->
+        <div id="p-home" class="page-content active">
+            <!-- Hero Section -->
+            <header class="relative w-full min-h-[calc(100vh-5rem)] flex flex-col md:flex-row">
+                <div class="w-full md:w-1/2 flex flex-col justify-center px-8 md:px-16 lg:px-24 py-16 bg-[#F9F9F7] z-10 order-2 md:order-1">
+                    <div class="mb-8" data-aos="fade-up">
+                        <span class="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-secondary block mb-3">What Is Beauty (WIB) Taiwan</span>
+                        <div class="h-px w-12 bg-gray-300"></div>
+                    </div>
+                    
+                    <!-- Increased letter spacing (tracking-widest) -->
+                    <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl leading-[1.4] text-primary mb-10 tracking-widest" data-aos="fade-up" data-aos-delay="100">
+                        國際芳療教育 <span class="italic font-light text-secondary whitespace-nowrap">美業升級加速器</span>
+                    </h1>
+                    
+                    <!-- Removed paragraph description -->
+
+                    <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col items-start gap-6">
+                        <!-- New 'About WIB' Button -->
+                        <!-- Finds the '關於 WIB' button in nav to activate state -->
+                        <button onclick="switchPage('p-vision', document.querySelector('button[onclick*=\'p-vision\']'))" class="bg-primary text-white px-8 py-3 text-sm tracking-widest hover:bg-accent transition-colors shadow-lg">
+                            【 關於 WIB 】
+                        </button>
+                        
+                        <button onclick="switchPage('p-business', document.querySelector('button[onclick*=\'p-business\']'))" class="inline-flex items-center text-xs tracking-widest uppercase border-b border-black pb-1 hover:text-secondary hover:border-secondary transition-colors">
+                            創業模式詳情 <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 h-[50vh] md:h-[calc(100vh-5rem)] relative zoom-wrapper bg-gray-200 order-1 md:order-2 overflow-hidden">
+                    <!-- GUARANTEED EAST ASIAN HERO IMAGE (Dark Suit, Executive) -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1573497019236-17f8177b81e8?q=80&w=2070&auto=format&fit=crop" 
+                        alt="Asian Beauty Business Owner" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://images.unsplash.com/photo-1580894894513-541e068a3e2b?q=80&w=2070&auto=format&fit=crop'"
+                    >
+                    <div class="absolute inset-0 bg-black/5"></div>
+                </div>
+            </header>
+
+            <!-- Marquee Banner -->
+            <div class="border-y border-gray-200 bg-white py-4 overflow-hidden">
+                <div class="marquee-container text-[10px] md:text-xs tracking-[0.3em] uppercase text-gray-400 font-medium">
+                    <div class="marquee-content">
+                        CFA Canada &nbsp;—&nbsp; NAHA USA &nbsp;—&nbsp; IFA UK &nbsp;—&nbsp; Business Solution &nbsp;—&nbsp; Emotional Healing &nbsp;—&nbsp; Scientific Approach &nbsp;—&nbsp;
+                        CFA Canada &nbsp;—&nbsp; NAHA USA &nbsp;—&nbsp; IFA UK &nbsp;—&nbsp; Business Solution &nbsp;—&nbsp; Emotional Healing &nbsp;—&nbsp; Scientific Approach &nbsp;—&nbsp;
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: VISION -->
+        <div id="p-vision" class="page-content">
+            <section class="py-12 md:py-20 px-6 md:px-12 lg:px-24 bg-white min-h-[calc(100vh-5rem)] flex items-center">
+                <div class="max-w-[1600px] mx-auto w-full">
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 h-full items-center">
+                        
+                        <!-- Left Column: Manifesto & Market Insight -->
+                        <div class="lg:col-span-5 flex flex-col justify-center">
+                            <h2 class="text-4xl md:text-5xl font-serif mb-6 leading-tight text-primary">
+                                美業升級的<br>
+                                <span class="text-accent italic relative inline-block">
+                                    關鍵加速器
+                                    <span class="absolute bottom-2 left-0 w-full h-3 bg-accent/20 -z-10 rounded-sm"></span>
+                                </span>
+                            </h2>
+                            <div class="w-16 h-1 bg-secondary mb-8 rounded-full"></div>
+                            
+                            <p class="text-gray-600 leading-relaxed text-lg mb-10 font-medium">
+                                我們致力於推動台灣美業從「勞力密集」轉型為「知識密集」。真正的永續經營，不再只是技術施作，而是擁有<span class="text-primary font-bold border-b border-accent">「讓別人發光」</span>的賦能能力。
+                            </p>
+
+                            <!-- Compact Market Insight List -->
+                            <div class="space-y-6">
+                                <div class="flex items-start group">
+                                    <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mr-4 group-hover:bg-primary group-hover:text-white transition-colors flex-shrink-0">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-primary mb-1">市場痛點 (Problem)</h5>
+                                        <p class="text-xs text-gray-500 leading-relaxed">市場重複性高且飽和，削價競爭嚴重，缺乏差異化特色。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start group">
+                                    <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mr-4 group-hover:bg-secondary group-hover:text-white transition-colors flex-shrink-0">
+                                        <i class="fas fa-key"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-primary mb-1">解決方案 (Solution)</h5>
+                                        <p class="text-xs text-gray-500 leading-relaxed">透過「科學實證芳療」提升專業度，創造高客單價與黏著度。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start group">
+                                    <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mr-4 group-hover:bg-accent group-hover:text-white transition-colors flex-shrink-0">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-primary mb-1">剛性需求 (Demand)</h5>
+                                        <p class="text-xs text-gray-500 leading-relaxed">提供 CFA / NAHA / IFA 多國國際權威認證，建立標準化教學。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Visual & Vision Cards -->
+                        <div class="lg:col-span-7 h-full min-h-[500px] relative rounded-sm overflow-hidden group shadow-2xl">
+                            <!-- Background Image -->
+                            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop" alt="Visionary Aesthetic" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+                            
+                            <!-- Floating Cards Container -->
+                            <div class="absolute bottom-0 left-0 w-full p-8 md:p-12">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    
+                                    <!-- Vision Card 1 -->
+                                    <div class="bg-white/95 backdrop-blur-sm p-6 rounded border-l-4 border-secondary shadow-lg hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <h3 class="text-xl font-bold text-primary">產業升級願景</h3>
+                                            <i class="fas fa-rocket text-secondary text-xl"></i>
+                                        </div>
+                                        <p class="text-xs text-gray-600 leading-relaxed text-justify">
+                                            打破傳美容師「以鐘點換薪資」的天花板。為美業建立專業護城河，轉型為受人尊敬的「健康管理顧問」。
+                                        </p>
+                                    </div>
+
+                                    <!-- Vision Card 2 -->
+                                    <div class="bg-white/95 backdrop-blur-sm p-6 rounded border-l-4 border-accent shadow-lg hover:-translate-y-1 transition-transform duration-300">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <h3 class="text-xl font-bold text-primary">賦能共好使命</h3>
+                                            <i class="fas fa-lightbulb text-accent text-xl"></i>
+                                        </div>
+                                        <p class="text-xs text-gray-600 leading-relaxed text-justify">
+                                            提供完整的商業賦能系統。協助店家建立自有品牌與產品線，創造不可取代的價值，實現真正的永續經營。
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: ANALYSIS & SOLUTION (Merged as MARKET INSIGHT) -->
+        <div id="p-analysis-solution" class="page-content">
+            <!-- Part 1: Analysis (Top - Visualized & Simplified) -->
+            <section class="py-24 bg-[#F9F9F7] px-6 md:px-16 lg:px-24">
+                <div class="max-w-[1600px] mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-serif mb-4">B2B 市場痛點洞察</h2>
+                            <p class="text-gray-500 text-sm max-w-lg">台灣美業市場面臨「勞力密集」與「信任赤字」雙重夾擊，轉型迫在眉睫。</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Pain 1: Business - Labor -->
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 border-t-4 border-gray-200 hover:border-primary group cursor-default">
+                            <span class="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded mb-6 inline-block font-bold">經營端困境</span>
+                            <div class="w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center text-gray-300 group-hover:text-primary group-hover:bg-primary/5 transition-colors mb-6 mx-auto md:mx-0">
+                                <i class="fas fa-people-carry text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-gray-800">勞力密集瓶頸</h4>
+                            <ul class="text-sm text-gray-500 space-y-3">
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 體力換薪資，職業壽命短</li>
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 人員高取代性，流動率高</li>
+                            </ul>
+                        </div>
+
+                        <!-- Pain 2: Business - Competition -->
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 border-t-4 border-gray-200 hover:border-primary group cursor-default">
+                            <span class="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded mb-6 inline-block font-bold">經營端困境</span>
+                            <div class="w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center text-gray-300 group-hover:text-primary group-hover:bg-primary/5 transition-colors mb-6 mx-auto md:mx-0">
+                                <i class="fas fa-comments-dollar text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-gray-800">削價競爭紅海</h4>
+                            <ul class="text-sm text-gray-500 space-y-3">
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 服務同質化 (皆做臉/壓背)</li>
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 無差異化特色，只能拼低價</li>
+                            </ul>
+                        </div>
+
+                        <!-- Pain 3: Education - Trust -->
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 border-t-4 border-gray-200 hover:border-secondary group cursor-default">
+                            <span class="text-[10px] bg-secondary/10 text-secondary px-2 py-1 rounded mb-6 inline-block font-bold">教育端困境</span>
+                            <div class="w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center text-gray-300 group-hover:text-secondary group-hover:bg-secondary/5 transition-colors mb-6 mx-auto md:mx-0">
+                                <i class="fas fa-certificate text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-gray-800">信任與權威赤字</h4>
+                            <ul class="text-sm text-gray-500 space-y-3">
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 坊間自創證照氾濫無公信</li>
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 消費者難以辨識專業含金量</li>
+                            </ul>
+                        </div>
+
+                        <!-- Pain 4: Education - Gap -->
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 border-t-4 border-gray-200 hover:border-secondary group cursor-default">
+                            <span class="text-[10px] bg-secondary/10 text-secondary px-2 py-1 rounded mb-6 inline-block font-bold">教育端困境</span>
+                            <div class="w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center text-gray-300 group-hover:text-secondary group-hover:bg-secondary/5 transition-colors mb-6 mx-auto md:mx-0">
+                                <i class="fas fa-unlink text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-4 text-gray-800">學用落差嚴重</h4>
+                            <ul class="text-sm text-gray-500 space-y-3">
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 學校理論無法轉化為業績</li>
+                                <li class="flex items-start"><i class="fas fa-times text-red-300 mr-3 mt-1 text-xs"></i> 缺乏合法綁約留才機制</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: Solution (Bottom) -->
+            <section class="py-24 px-6 md:px-16 lg:px-24 bg-white">
+                <div class="max-w-[1600px] mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                        <h2 class="text-3xl md:text-4xl font-serif">解決方案與價值主張</h2>
+                        <p class="text-sm text-gray-500 mt-4 md:mt-0 italic font-serif">"從販售勞力轉型為高價值的身心諮詢專業"</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Solution 1 -->
+                        <div class="group border border-gray-100 rounded-sm hover:shadow-2xl transition-all duration-500 flex flex-col hover:-translate-y-2 bg-white overflow-hidden">
+                            <div class="h-48 overflow-hidden relative">
+                                 <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop" alt="Consultation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                 <h3 class="absolute bottom-4 left-4 text-white font-bold text-lg font-serif">賦能經營者</h3>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <p class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Value Proposition</p>
+                                <ul class="space-y-4 mb-6 flex-grow">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                                        <span class="text-sm text-gray-600"><strong>情緒價值：</strong>用芳療解決客人的焦慮，提升黏著度。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                                        <span class="text-sm text-gray-600"><strong>科學背書：</strong>以解剖學為基礎，諮詢更有說服力。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Solution 2 -->
+                        <div class="group border border-gray-100 rounded-sm hover:shadow-2xl transition-all duration-500 flex flex-col hover:-translate-y-2 bg-white overflow-hidden relative lg:-top-6 shadow-lg z-10">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2070&auto=format&fit=crop" alt="Science" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                <h3 class="absolute bottom-4 left-4 text-white font-bold text-lg font-serif">升級教育端</h3>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <p class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Key Solution</p>
+                                <ul class="space-y-4 mb-6 flex-grow">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                                        <span class="text-sm text-gray-600"><strong>國際落地：</strong>引進加拿大 CFA 正統學制，本地化教學。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                                        <span class="text-sm text-gray-600"><strong>整店輸出：</strong>不只教技術，更教導如何設計高價療程。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Solution 3 -->
+                        <div class="group border border-gray-100 rounded-sm hover:shadow-2xl transition-all duration-500 flex flex-col hover:-translate-y-2 bg-white overflow-hidden">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=2032&auto=format&fit=crop" alt="Store Output" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                <h3 class="absolute bottom-4 left-4 text-white font-bold text-lg font-serif">獨特競爭力</h3>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <p class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Unique Selling Point</p>
+                                <ul class="space-y-4 mb-6 flex-grow">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                                        <span class="text-sm text-gray-600"><strong>三證合一：</strong>一次取得美/英/加認證，CP值最高。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                                        <span class="text-sm text-gray-600"><strong>混合學制：</strong>線上理論 + 線下實操，解決時間痛點。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Comparison Table (Visual Upgrade) -->
+            <section class="py-24 bg-[#F5F5F3] px-6 md:px-12">
+                <div class="max-w-[1600px] mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-serif mb-16 text-center">芳療師學校比較表</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                        <!-- Header Column -->
+                        <div class="hidden lg:flex flex-col justify-between py-8 text-right text-sm font-bold text-gray-400">
+                            <div class="h-16 flex items-center justify-end">創辦人 / 背景</div>
+                            <div class="h-20 flex items-center justify-end">主要認證</div>
+                            <div class="h-14 flex items-center justify-end">課程語言</div>
+                            <div class="h-14 flex items-center justify-end">課程形式</div>
+                            <div class="h-20 flex items-center justify-end">特色</div>
+                            <div class="h-20 flex items-center justify-end">優勢</div>
+                            <div class="h-14 flex items-center justify-end">限制</div>
+                        </div>
+
+                        <!-- WIB (Highlighted) -->
+                        <div class="lg:col-span-1 bg-highlight border-2 border-accent p-6 md:p-8 rounded-lg shadow-2xl relative transform lg:scale-105 z-10 transition-transform duration-300 hover:-translate-y-2">
+                            <div class="absolute top-0 right-0 bg-accent text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-widest">Recommended</div>
+                            <h3 class="font-serif text-2xl mb-8 text-center text-primary">WHAT IS BEAUTY?!<br><span class="text-xs font-sans tracking-widest uppercase text-accent">WIB Taiwan</span></h3>
+                            
+                            <div class="space-y-6 text-sm text-gray-800 text-center">
+                                <div class="lg:h-16 flex flex-col justify-center border-b border-accent/20 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">創辦人</span>
+                                    <span class="font-bold">Emma Huang (化學背景)</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-accent/20 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">認證</span>
+                                    <span class="font-bold text-primary">CFA / NAHA / IFA</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center border-b border-accent/20 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">語言</span>
+                                    <span>華語 (普通話)</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center border-b border-accent/20 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">形式</span>
+                                    <span>線上＋實體混合</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-accent/20 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">特色</span>
+                                    <span><i class="fas fa-check text-accent mr-1"></i> 國際認證一次到位<br><i class="fas fa-check text-accent mr-1"></i> 科學實證導向</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-accent/20 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">優勢</span>
+                                    <span><i class="fas fa-star text-accent mr-1"></i> 全球認可證書<br><i class="fas fa-star text-accent mr-1"></i> 適合跨國發展</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">限制</span>
+                                    <span>學費相對較高</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TWAA -->
+                        <div class="lg:col-span-1 bg-white p-6 md:p-8 rounded-lg shadow-sm opacity-80 hover:opacity-100 transition-all duration-300 border border-gray-100 hover:shadow-md">
+                            <h3 class="font-serif text-xl mb-8 text-center text-gray-500">台灣芳療協會<br><span class="text-xs font-sans tracking-widest uppercase">TWAA</span></h3>
+                            
+                            <div class="space-y-6 text-sm text-gray-500 text-center">
+                                <div class="lg:h-16 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">創辦人</span>
+                                    <span>協會組織 (非個人)</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">認證</span>
+                                    <span>Level 1 / Level 2</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">語言</span>
+                                    <span>中文</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">形式</span>
+                                    <span>依合作學校安排</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">特色</span>
+                                    <span>台灣在地協會<br>專業社群支持</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">優勢</span>
+                                    <span>在地連結度高<br>費用較低</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">限制</span>
+                                    <span>尚未普及</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Others -->
+                        <div class="lg:col-span-1 bg-white p-6 md:p-8 rounded-lg shadow-sm opacity-80 hover:opacity-100 transition-all duration-300 border border-gray-100 hover:shadow-md">
+                            <h3 class="font-serif text-xl mb-8 text-center text-gray-500">其他民間學苑<br><span class="text-xs font-sans tracking-widest uppercase">Others</span></h3>
+                            
+                            <div class="space-y-6 text-sm text-gray-500 text-center">
+                                <div class="lg:h-16 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                    <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">創辦人</span>
+                                    <span>各芳療機構主導</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">認證</span>
+                                    <span>視單位而定</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">語言</span>
+                                    <span>中文為主</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">形式</span>
+                                    <span>實體班 / 工作坊</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">特色</span>
+                                    <span>偏重 DIY 或臨床<br>缺乏系統性</span>
+                                </div>
+                                <div class="lg:h-20 flex flex-col justify-center border-b border-gray-100 pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">優勢</span>
+                                    <span>多元選擇<br>適合不同預算</span>
+                                </div>
+                                <div class="lg:h-14 flex flex-col justify-center pb-2">
+                                     <span class="lg:hidden font-bold block mb-1 text-xs text-gray-400">限制</span>
+                                    <span>品質參差不齊</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: EMPOWERMENT (Process & Products & Audience Merged) -->
+        <div id="p-empowerment" class="page-content">
+            <!-- Part 1: Process (Top) -->
+            <section class="py-24 md:py-32 px-6 md:px-16 lg:px-24 bg-white">
+                <div class="max-w-[1600px] mx-auto">
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                        <h2 class="text-3xl md:text-4xl font-serif">服務導入流程</h2>
+                        <p class="text-sm text-gray-500 mt-4 md:mt-0">五大步驟，循序漸進協助產業升級</p>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gray-200 -z-10"></div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                            <div class="group text-center cursor-default" data-aos="fade-up" data-aos-delay="0">
+                                <div class="w-24 h-24 mx-auto mb-8 bg-white border border-gray-200 rounded-full flex items-center justify-center relative group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-sm group-hover:shadow-md">
+                                    <span class="text-3xl font-serif text-gray-300 group-hover:text-primary transition-colors">01</span>
+                                    <div class="absolute -bottom-2 w-2 h-2 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                </div>
+                                <h4 class="font-serif text-xl md:text-2xl mb-3 text-primary">需求確認</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-black transition-colors">分析店家現況與目標</p>
+                            </div>
+                            <div class="group text-center cursor-default" data-aos="fade-up" data-aos-delay="100">
+                                <div class="w-24 h-24 mx-auto mb-8 bg-white border border-gray-200 rounded-full flex items-center justify-center relative group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-sm group-hover:shadow-md">
+                                    <span class="text-3xl font-serif text-gray-300 group-hover:text-primary transition-colors">02</span>
+                                    <div class="absolute -bottom-2 w-2 h-2 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                </div>
+                                <h4 class="font-serif text-xl md:text-2xl mb-3 text-primary">客製建議</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-black transition-colors">規劃專屬課程與認證</p>
+                            </div>
+                            <div class="group text-center cursor-default" data-aos="fade-up" data-aos-delay="200">
+                                <div class="w-24 h-24 mx-auto mb-8 bg-white border border-gray-200 rounded-full flex items-center justify-center relative group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-sm group-hover:shadow-md">
+                                    <span class="text-3xl font-serif text-gray-300 group-hover:text-primary transition-colors">03</span>
+                                    <div class="absolute -bottom-2 w-2 h-2 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                </div>
+                                <h4 class="font-serif text-xl md:text-2xl mb-3 text-primary">課程教學</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-black transition-colors">科學化系統實體培訓</p>
+                            </div>
+                            <div class="group text-center cursor-default" data-aos="fade-up" data-aos-delay="300">
+                                <div class="w-24 h-24 mx-auto mb-8 bg-white border border-gray-200 rounded-full flex items-center justify-center relative group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-sm group-hover:shadow-md">
+                                    <span class="text-3xl font-serif text-gray-300 group-hover:text-primary transition-colors">04</span>
+                                    <div class="absolute -bottom-2 w-2 h-2 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                </div>
+                                <h4 class="font-serif text-xl md:text-2xl mb-3 text-primary">成果認證</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-black transition-colors">取得 CFA / NAHA / IFA</p>
+                            </div>
+                            <div class="group text-center cursor-default" data-aos="fade-up" data-aos-delay="400">
+                                <div class="w-24 h-24 mx-auto mb-8 bg-white border border-gray-200 rounded-full flex items-center justify-center relative group-hover:scale-110 group-hover:border-primary transition-all duration-300 shadow-sm group-hover:shadow-md">
+                                    <span class="text-3xl font-serif text-gray-300 group-hover:text-primary transition-colors">05</span>
+                                    <div class="absolute -bottom-2 w-2 h-2 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                </div>
+                                <h4 class="font-serif text-xl md:text-2xl mb-3 text-primary">商業落地</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-black transition-colors">療程設計與營收優化</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2: Products (Middle) -->
+            <section class="py-24 bg-[#F5F5F3] px-6 md:px-16 lg:px-24">
+                <div class="max-w-[1600px] mx-auto">
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-16">
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-serif mb-4">課程體系與特色</h2>
+                            <p class="text-sm text-gray-500">引入加拿大 CFA、美國 NAHA、英國 IFA 多國認證</p>
+                        </div>
+                        <div class="mt-6 md:mt-0 flex gap-4">
+                            <span class="px-6 py-2 border border-gray-300 text-xs font-bold bg-white hover:bg-black hover:text-white transition-colors cursor-default">華語教學</span>
+                            <span class="px-6 py-2 border border-gray-300 text-xs font-bold bg-white hover:bg-black hover:text-white transition-colors cursor-default">國際接軌</span>
+                            <span class="px-6 py-2 border border-gray-300 text-xs font-bold bg-white hover:bg-black hover:text-white transition-colors cursor-default">彈性學習</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="bg-white p-8 shadow-sm border-l-4 border-primary hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                <div class="text-4xl mb-6 text-primary"><i class="fas fa-certificate"></i></div>
+                                <h4 class="font-bold text-lg mb-3">國際權威認證</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li>• CFA (加拿大) 400 小時</li>
+                                    <li>• NAHA (美國) 300 小時</li>
+                                    <li>• IFA (英國) 國際芳療認證</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-8 shadow-sm border-l-4 border-secondary hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                <div class="text-4xl mb-6 text-secondary"><i class="fas fa-flask"></i></div>
+                                <h4 class="font-bold text-lg mb-3">科學化教學系統</h4>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    由化學/化妝品背景創辦人 Emma Huang 建立，提供化學實證專業認證。
+                                </p>
+                            </div>
+                            <div class="bg-white p-8 shadow-sm border-l-4 border-accent hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                <div class="text-4xl mb-6 text-accent"><i class="fas fa-language"></i></div>
+                                <h4 class="font-bold text-lg mb-3">華語教學優勢</h4>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    採「華語教學 + 國際接軌」模式，解決從業者語言隔閡問題。
+                                </p>
+                            </div>
+                            <div class="bg-white p-8 shadow-sm border-l-4 border-gray-400 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                                <div class="text-4xl mb-6 text-gray-400"><i class="fas fa-laptop-house"></i></div>
+                                <h4 class="font-bold text-lg mb-3">彈性混合學習</h4>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    結合「線上理論 + 實體操作」，解決時間限制，適合在職進修。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="zoom-wrapper h-full min-h-[400px] relative rounded-sm overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=2073&auto=format&fit=crop" alt="Education Materials" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <div class="absolute bottom-8 left-8 bg-white/95 backdrop-blur-sm p-6 max-w-sm shadow-lg border-l-4 border-primary">
+                                <p class="font-serif italic text-xl text-primary leading-snug">"Education rooted in science, delivered for business."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 3: Target Audience (Bottom - Integrated) -->
+            <section class="py-24 px-6 md:px-16 lg:px-24 bg-white border-t border-gray-200">
+                <div class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                     <div>
+                        <h2 class="text-3xl md:text-4xl font-serif mb-6">誰適合加入我們？</h2>
+                        <p class="text-sm text-gray-500 mb-10 leading-relaxed">
+                            專為追求專業深度的您設計。無論是尋求職涯突破，或是渴望系統化學習，WIB 都是您接軌國際的最佳選擇。
+                        </p>
+                        
+                        <!-- Visualized Grid (Replaced List) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Item 1 -->
+                            <div class="p-6 bg-gray-50 rounded border border-gray-100 hover:border-secondary hover:shadow-md transition-all group cursor-default">
+                                <div class="w-10 h-10 rounded bg-white flex items-center justify-center text-secondary mb-4 shadow-sm group-hover:bg-secondary group-hover:text-white transition-colors">
+                                    <i class="fas fa-language"></i>
+                                </div>
+                                <h4 class="font-bold text-base text-gray-800 mb-2">華語無痛學習</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">
+                                    克服語言隔閡。以中文教授加、美、英國際標準教材，學習無障礙。
+                                </p>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="p-6 bg-gray-50 rounded border border-gray-100 hover:border-primary hover:shadow-md transition-all group cursor-default">
+                                <div class="w-10 h-10 rounded bg-white flex items-center justify-center text-primary mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <h4 class="font-bold text-base text-gray-800 mb-2">國際證照職涯</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">
+                                    一站式取得 CFA / NAHA / IFA 三大權威認證，為職涯鍍金。
+                                </p>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="p-6 bg-gray-50 rounded border border-gray-100 hover:border-accent hover:shadow-md transition-all group cursor-default">
+                                <div class="w-10 h-10 rounded bg-white flex items-center justify-center text-accent mb-4 shadow-sm group-hover:bg-accent group-hover:text-white transition-colors">
+                                    <i class="fas fa-book-reader"></i>
+                                </div>
+                                <h4 class="font-bold text-base text-gray-800 mb-2">理論實務雙修</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">
+                                    拒絕死背。結合生理解剖學與臨床手技，培養真正解決問題的能力。
+                                </p>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div class="p-6 bg-gray-50 rounded border border-gray-100 hover:border-gray-400 hover:shadow-md transition-all group cursor-default">
+                                <div class="w-10 h-10 rounded bg-white flex items-center justify-center text-gray-400 mb-4 shadow-sm group-hover:bg-gray-400 group-hover:text-white transition-colors">
+                                    <i class="fas fa-laptop-house"></i>
+                                </div>
+                                <h4 class="font-bold text-base text-gray-800 mb-2">彈性混合學制</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">
+                                    線上理論 + 線下實作。時間靈活，最適合在職進修的專業人士。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="h-[500px] overflow-hidden relative shadow-2xl rounded-sm">
+                         <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=2070&auto=format&fit=crop" alt="Asian Beauty Education" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 transform hover:scale-105">
+                         <div class="absolute inset-0 border-[10px] border-white/20 pointer-events-none"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: ROADMAP -->
+        <div id="p-roadmap" class="page-content">
+            <section class="py-24 bg-white px-6 md:px-16 lg:px-24 min-h-[80vh]">
+                <div class="max-w-[1600px] mx-auto">
+                    <!-- 1. 我們的目標 (Our Goal - Interactive Cards) -->
+                    <div class="mb-20 text-center max-w-4xl mx-auto" data-aos="fade-up">
+                        <h2 class="text-3xl md:text-5xl font-serif mb-8">我們的目標</h2>
+                        <div class="h-1 w-24 bg-gray-200 mx-auto mb-8 rounded-full"></div>
+                        <p class="text-lg md:text-xl text-gray-600 font-medium leading-relaxed mb-12">
+                            打造亞洲最具影響力的「科學實證芳療」商業賦能中心。<br>
+                            <span class="text-primary font-bold">以教育為入口，以產品為護城河。</span>
+                        </p>
+                        
+                        <!-- Hover-activated Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                            <!-- Card 1 -->
+                            <div class="group p-6 border border-gray-100 rounded-sm bg-gray-50 transition-all duration-300 hover:bg-white hover:border-accent hover:shadow-xl hover:-translate-y-1 cursor-default">
+                                <p class="text-xs text-gray-400 uppercase tracking-widest mb-3 group-hover:text-accent transition-colors">2027 合作店家</p>
+                                <p class="text-4xl font-serif font-bold text-gray-300 group-hover:text-accent transition-colors">100+</p>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="group p-6 border border-gray-100 rounded-sm bg-gray-50 transition-all duration-300 hover:bg-white hover:border-accent hover:shadow-xl hover:-translate-y-1 cursor-default">
+                                <p class="text-xs text-gray-400 uppercase tracking-widest mb-3 group-hover:text-accent transition-colors">2027 培育師資</p>
+                                <p class="text-4xl font-serif font-bold text-gray-300 group-hover:text-accent transition-colors">500+</p>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="group p-6 border border-gray-100 rounded-sm bg-gray-50 transition-all duration-300 hover:bg-white hover:border-accent hover:shadow-xl hover:-translate-y-1 cursor-default">
+                                <p class="text-xs text-gray-400 uppercase tracking-widest mb-3 group-hover:text-accent transition-colors">2027 年度營收目標</p>
+                                <p class="text-4xl font-serif font-bold text-gray-300 group-hover:text-accent transition-colors">6,000萬+</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+                        
+                        <!-- 2. 階段性目標 (Timeline - Simplified & Visualized) -->
+                        <div class="lg:col-span-7">
+                            <h3 class="text-2xl font-serif mb-10 flex items-center">
+                                <span class="w-2 h-8 bg-secondary mr-4"></span>
+                                階段性發展時程
+                            </h3>
+
+                            <div class="relative border-l-2 border-gray-100 ml-4 space-y-16">
+                                <!-- 2026 Q1-Q2 -->
+                                <div class="relative pl-12 group" data-aos="fade-right" data-aos-delay="100">
+                                    <!-- Dot -->
+                                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-gray-300 group-hover:border-primary transition-colors"></div>
+                                    
+                                    <!-- Header -->
+                                    <div class="flex items-center mb-4">
+                                        <h4 class="text-2xl font-bold font-serif text-gray-300 group-hover:text-primary transition-colors mr-4">2026 H1</h4>
+                                        <span class="text-[10px] font-bold text-white bg-gray-300 group-hover:bg-primary px-3 py-1 rounded-full transition-colors">啟動期</span>
+                                    </div>
+                                    
+                                    <!-- Content Card -->
+                                    <div class="bg-white p-6 rounded-sm border border-gray-100 shadow-sm group-hover:shadow-md transition-shadow">
+                                        <h5 class="text-lg font-bold mb-4 text-gray-800">校區建置與種子輪</h5>
+                                        
+                                        <!-- Visual Icons Grid -->
+                                        <div class="grid grid-cols-2 gap-4 mb-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary"><i class="fas fa-school"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">旗艦校區裝修</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary"><i class="fas fa-file-contract"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">國際授權取得</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary"><i class="fas fa-chalkboard-teacher"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">首屆師資班</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Financial Goal Tag -->
+                                        <div class="pt-4 border-t border-gray-100">
+                                            <div class="flex items-center text-primary font-bold text-sm bg-primary/5 px-3 py-2 rounded inline-block">
+                                                <i class="fas fa-bullseye mr-2"></i> 目標：完成 500萬 募資到位
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 2026 Q3-Q4 -->
+                                <div class="relative pl-12 group" data-aos="fade-right" data-aos-delay="200">
+                                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-gray-300 group-hover:border-accent transition-colors"></div>
+                                    
+                                    <div class="flex items-center mb-4">
+                                        <h4 class="text-2xl font-bold font-serif text-gray-300 group-hover:text-accent transition-colors mr-4">2026 H2</h4>
+                                        <span class="text-[10px] font-bold text-white bg-gray-300 group-hover:bg-accent px-3 py-1 rounded-full transition-colors">驗證期</span>
+                                    </div>
+
+                                    <div class="bg-white p-6 rounded-sm border border-gray-100 shadow-sm group-hover:shadow-md transition-shadow">
+                                        <h5 class="text-lg font-bold mb-4 text-gray-800">商業模組落地</h5>
+                                        
+                                        <div class="grid grid-cols-2 gap-4 mb-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent"><i class="fas fa-pump-soap"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">自有品牌精油</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent"><i class="fas fa-handshake"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">簽約 10 家B2B</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent"><i class="fas fa-laptop"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">線上系統上線</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="pt-4 border-t border-gray-100">
+                                            <div class="flex items-center text-accent font-bold text-sm bg-accent/5 px-3 py-2 rounded inline-block">
+                                                <i class="fas fa-chart-bar mr-2"></i> 2026 年度營收：1,200萬
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 2027 Outlook -->
+                                <div class="relative pl-12 group" data-aos="fade-right" data-aos-delay="300">
+                                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white border-4 border-gray-300 group-hover:border-secondary transition-colors"></div>
+                                    
+                                    <div class="flex items-center mb-4">
+                                        <h4 class="text-2xl font-bold font-serif text-gray-300 group-hover:text-secondary transition-colors mr-4">2027 All</h4>
+                                        <span class="text-[10px] font-bold text-white bg-gray-300 group-hover:bg-secondary px-3 py-1 rounded-full transition-colors">爆發期</span>
+                                    </div>
+
+                                    <div class="bg-white p-6 rounded-sm border border-gray-100 shadow-sm group-hover:shadow-md transition-shadow">
+                                        <h5 class="text-lg font-bold mb-4 text-gray-800">規模化與海外佈局</h5>
+                                        
+                                        <div class="grid grid-cols-2 gap-4 mb-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary"><i class="fas fa-store-alt"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">50+ 合作店家</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary"><i class="fas fa-map-marked-alt"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">拓展中南部分校</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary"><i class="fas fa-rocket"></i></div>
+                                                <span class="text-sm text-gray-600 font-medium">啟動 A 輪募資</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="pt-4 border-t border-gray-100">
+                                            <div class="flex items-center text-secondary font-bold text-sm bg-secondary/10 px-3 py-2 rounded inline-block">
+                                                <i class="fas fa-trophy mr-2"></i> 2027 年度營收：6,000萬+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Investment Highlight (Right Column - Fixed) -->
+                        <div class="lg:col-span-5">
+                            <div class="sticky top-28">
+                                <!-- Enhanced Highlight Box -->
+                                <div class="bg-primary text-white p-8 md:p-10 rounded-sm shadow-2xl relative overflow-hidden group hover:-translate-y-1 transition-transform duration-500">
+                                    <!-- Decorative Elements -->
+                                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-accent rounded-full opacity-20 blur-3xl"></div>
+                                    <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-secondary rounded-full opacity-20 blur-3xl"></div>
+                                    
+                                    <h3 class="relative z-10 text-2xl font-serif mb-6 border-b border-gray-600 pb-4">
+                                        為什麼現在投資 WIB？
+                                    </h3>
+
+                                    <div class="space-y-6 relative z-10">
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center flex-shrink-0 text-accent"><i class="fas fa-chart-line"></i></div>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-accent uppercase tracking-widest mb-1">High Growth</h4>
+                                                <p class="text-xs text-gray-300 leading-relaxed">預計 2026-2027 營收年增率 <span class="text-white font-bold">400%</span> (1200萬 -> 6000萬)，動能來自 B2B 快速複製。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center flex-shrink-0 text-accent"><i class="fas fa-shield-alt"></i></div>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-accent uppercase tracking-widest mb-1">High Barrier</h4>
+                                                <p class="text-xs text-gray-300 leading-relaxed">CFA/NAHA/IFA 三大國際認證 + 醫療背景師資，構建難以複製的知識護城河。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex gap-4">
+                                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center flex-shrink-0 text-accent"><i class="fas fa-door-open"></i></div>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-accent uppercase tracking-widest mb-1">Clear Exit</h4>
+                                                <p class="text-xs text-gray-300 leading-relaxed">目標 2028 年啟動 IPO 輔導或由大型集團併購，創造 <span class="text-white font-bold">5-10倍</span> 回報。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button onclick="openModal()" class="w-full mt-10 bg-white text-primary py-4 text-sm font-bold uppercase tracking-widest hover:bg-accent hover:text-white transition-colors shadow-lg">
+                                        索取完整財務預測 (Financial Projection)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: BUSINESS (Includes Business Model & KPI) -->
+        <div id="p-business" class="page-content">
+            <section class="py-24 px-6 md:px-16 lg:px-24 bg-[#F5F5F3]">
+                <div class="max-w-[1600px] mx-auto">
+                    
+                    <h2 class="text-3xl md:text-4xl font-serif mb-16 text-center">核心商業模式</h2>
+
+                    <!-- 1. B2B Target Audience (Merged & Enhanced) -->
+                    <div class="mb-20">
+                        <h3 class="text-2xl font-serif mb-8 flex items-center justify-center">
+                            <span class="bg-secondary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3 font-sans">1</span>
+                            本計畫鎖定主要 B2B 對象與合作夥伴
+                        </h3>
+                        <p class="text-center text-gray-500 mb-10 max-w-2xl mx-auto">
+                            針對不同規模業者與投資人，提供差異化的合作與賦能方案，建立完整的生態系閉環。
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Card 1: Key Account -->
+                            <div class="group border border-gray-200 rounded-sm hover:border-primary hover:shadow-xl transition-all duration-300 relative overflow-hidden bg-white h-full">
+                                <div class="absolute left-0 top-0 w-1.5 h-full bg-primary transition-all group-hover:w-2"></div>
+                                <div class="flex flex-col md:flex-row h-full">
+                                    <div class="md:w-1/3 h-48 md:h-auto overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" alt="Luxury Spa" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                    </div>
+                                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <h4 class="font-bold text-xl font-serif">連鎖集團 (Key Acc)</h4>
+                                            <span class="text-[10px] uppercase bg-primary text-white px-3 py-1 rounded-full tracking-wider">High Value</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-0 leading-relaxed">針對大型連鎖美容/醫美集團。提供「企業包班內訓」與「整店輸出顧問」，客製化程度最高。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: SMB -->
+                            <div class="group border border-gray-200 rounded-sm hover:border-secondary hover:shadow-xl transition-all duration-300 relative overflow-hidden bg-white h-full">
+                                <div class="absolute left-0 top-0 w-1.5 h-full bg-secondary transition-all group-hover:w-2"></div>
+                                <div class="flex flex-col md:flex-row h-full">
+                                    <div class="md:w-1/3 h-48 md:h-auto overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2069&auto=format&fit=crop" alt="Boutique Salon Interior" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                    </div>
+                                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <h4 class="font-bold text-xl font-serif">民營公司 (SMB)</h4>
+                                            <span class="text-[10px] uppercase bg-secondary text-white px-3 py-1 rounded-full tracking-wider">Growth</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-0 leading-relaxed">針對中小型美容沙龍/SPA。提供「員工送訓」與「主題工作坊」，協助建立專業服務標準。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Micro -->
+                            <div class="group border border-gray-200 rounded-sm hover:border-accent hover:shadow-xl transition-all duration-300 relative overflow-hidden bg-white h-full">
+                                <div class="absolute left-0 top-0 w-1.5 h-full bg-accent transition-all group-hover:w-2"></div>
+                                <div class="flex flex-col md:flex-row h-full">
+                                    <div class="md:w-1/3 h-48 md:h-auto overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop" alt="Personal Studio" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                    </div>
+                                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <h4 class="font-bold text-xl font-serif">個人工作室 (Micro)</h4>
+                                            <span class="text-[10px] uppercase bg-accent text-white px-3 py-1 rounded-full tracking-wider">Volume</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-0 leading-relaxed">針對獨立執業美容師/芳療師。提供「國際證照班」與「單項進修」，提升個人競爭力與差異化。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Industry Investor (NEW) -->
+                            <div class="group border border-gray-200 rounded-sm hover:border-gray-800 hover:shadow-xl transition-all duration-300 relative overflow-hidden bg-white h-full">
+                                <div class="absolute left-0 top-0 w-1.5 h-full bg-gray-800 transition-all group-hover:w-2"></div>
+                                <div class="flex flex-col md:flex-row h-full">
+                                    <div class="md:w-1/3 h-48 md:h-auto overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=2070&auto=format&fit=crop" alt="Investment Growth" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                    </div>
+                                    <div class="md:w-2/3 p-8 flex flex-col justify-center">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <h4 class="font-bold text-xl font-serif">產業投資者</h4>
+                                            <span class="text-[10px] uppercase bg-gray-800 text-white px-3 py-1 rounded-full tracking-wider">Potential</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-0 leading-relaxed">針對一般投資者。看好美業產業升級趨勢與項目發展潛力，尋求穩定回報與參與產業紅利的合作夥伴。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Core Business Pillars (Flip Cards) -->
+                    <div class="mb-20">
+                        <h3 class="text-2xl font-serif mb-2 flex items-center justify-center">
+                            <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3 font-sans">2</span>
+                            三大核心業務支柱
+                        </h3>
+                        <p class="text-xs text-gray-400 font-sans font-normal text-center mb-8">(點擊卡片查看詳情)</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- Card A -->
+                            <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                                <div class="flip-card-inner">
+                                    <!-- Front -->
+                                    <div class="flip-card-front group">
+                                        <div class="text-5xl text-primary mb-6 group-hover:scale-110 transition-transform"><i class="fas fa-graduation-cap"></i></div>
+                                        <h4 class="font-bold text-xl text-primary mb-2">國際證照培訓</h4>
+                                        <p class="text-xs text-gray-400 uppercase tracking-widest">Education</p>
+                                        <div class="mt-6 text-xs text-accent border-b border-accent pb-1">點擊翻轉 <i class="fas fa-sync ml-1"></i></div>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="flip-card-back">
+                                        <h4 class="font-bold text-lg mb-4 text-accent">專業升級解方</h4>
+                                        <p class="text-sm leading-loose text-gray-300">
+                                            開設 CFA/NAHA/IFA 認證班。<br>
+                                            不只是賣課程，更是賣「員工留任」與「專業升級」的解決方案，解決人才流失痛點。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card B -->
+                            <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                                <div class="flip-card-inner">
+                                    <!-- Front -->
+                                    <div class="flip-card-front group">
+                                        <div class="text-5xl text-primary mb-6 group-hover:scale-110 transition-transform"><i class="fas fa-hand-holding-heart"></i></div>
+                                        <h4 class="font-bold text-xl text-primary mb-2">顧問諮詢與療程設計</h4>
+                                        <p class="text-xs text-gray-400 uppercase tracking-widest">Consultation</p>
+                                        <div class="mt-6 text-xs text-accent border-b border-accent pb-1">點擊翻轉 <i class="fas fa-sync ml-1"></i></div>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="flip-card-back">
+                                        <h4 class="font-bold text-lg mb-4 text-accent">客製化賦能</h4>
+                                        <p class="text-sm leading-loose text-gray-300">
+                                            協助店家設計專屬芳香療程。<br>
+                                            結合 SPA 或醫美項目，提升服務溢價空間，創造差異化競爭優勢。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card C -->
+                            <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+                                <div class="flip-card-inner">
+                                    <!-- Front -->
+                                    <div class="flip-card-front group">
+                                        <div class="text-5xl text-primary mb-6 group-hover:scale-110 transition-transform"><i class="fas fa-boxes"></i></div>
+                                        <h4 class="font-bold text-xl text-primary mb-2">產品與供應鏈整合</h4>
+                                        <p class="text-xs text-gray-400 uppercase tracking-widest">Supply Chain</p>
+                                        <div class="mt-6 text-xs text-accent border-b border-accent pb-1">點擊翻轉 <i class="fas fa-sync ml-1"></i></div>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="flip-card-back">
+                                        <h4 class="font-bold text-lg mb-4 text-accent">自有品牌建立</h4>
+                                        <p class="text-sm leading-loose text-gray-300">
+                                            延伸至精油產品 B2B 批發。<br>
+                                            協助店家開發自有品牌 (OEM/ODM)，建立長尾耗材收入，擺脫單一服務營收。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Revenue Model (Visual Dashboard Style) -->
+                    <div>
+                        <h3 class="text-2xl font-serif mb-8 flex items-center justify-center">
+                            <span class="bg-accent text-white w-8 h-8 rounded-full flex items-center justify-center text-sm mr-3 font-sans">3</span>
+                            營收模式結構
+                        </h3>
+
+                        <div class="bg-white p-8 md:p-12 rounded-sm shadow-lg border border-gray-100">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                                <!-- Left: Description -->
+                                <div>
+                                    <h4 class="text-xl font-bold mb-4 text-primary">多角化循環獲利</h4>
+                                    <p class="text-gray-600 text-sm leading-loose mb-8">
+                                        徹底解決傳統美業「手停口停」的勞力困境。WIB 透過教育入口，建立產品與諮詢的長尾效應，將營收來源從單一線性轉為多角化循環。
+                                    </p>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-center">
+                                            <span class="w-3 h-3 rounded-full bg-primary mr-3"></span>
+                                            <span class="text-sm font-bold text-gray-800">教育培訓 (40%)</span>
+                                            <span class="text-xs text-gray-500 ml-auto">高單價證照 / 企業內訓</span>
+                                        </li>
+                                        <li class="flex items-center">
+                                            <span class="w-3 h-3 rounded-full bg-secondary mr-3"></span>
+                                            <span class="text-sm font-bold text-gray-800">核心獲利 (35%)</span>
+                                            <span class="text-xs text-gray-500 ml-auto">產品批發 / 居家護理</span>
+                                        </li>
+                                        <li class="flex items-center">
+                                            <span class="w-3 h-3 rounded-full bg-accent mr-3"></span>
+                                            <span class="text-sm font-bold text-gray-800">會員訂閱 (15%)</span>
+                                            <span class="text-xs text-gray-500 ml-auto">主題精油 / 線上課程</span>
+                                        </li>
+                                        <li class="flex items-center">
+                                            <span class="w-3 h-3 rounded-full bg-gray-400 mr-3"></span>
+                                            <span class="text-sm font-bold text-gray-800">跨界整合 (10%)</span>
+                                            <span class="text-xs text-gray-500 ml-auto">醫療 / 企業 ESG</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Right: Visual Charts -->
+                                <div class="relative h-64 flex items-center justify-center">
+                                    <!-- Decorative Circle Background -->
+                                    <div class="absolute w-64 h-64 rounded-full border-4 border-gray-100"></div>
+                                    
+                                    <!-- Interactive Cards Grid -->
+                                    <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+                                        <div class="bg-primary text-white p-4 rounded text-center hover:scale-105 transition-transform cursor-default shadow-lg">
+                                            <div class="text-3xl font-serif font-bold mb-1">40%</div>
+                                            <div class="text-[10px] uppercase tracking-widest text-gray-400">Education</div>
+                                        </div>
+                                        <div class="bg-secondary text-white p-4 rounded text-center hover:scale-105 transition-transform cursor-default shadow-lg">
+                                            <div class="text-3xl font-serif font-bold mb-1">35%</div>
+                                            <div class="text-[10px] uppercase tracking-widest text-white/80">Product</div>
+                                        </div>
+                                        <div class="bg-accent text-white p-4 rounded text-center hover:scale-105 transition-transform cursor-default shadow-lg">
+                                            <div class="text-3xl font-serif font-bold mb-1">15%</div>
+                                            <div class="text-[10px] uppercase tracking-widest text-white/80">Subscription</div>
+                                        </div>
+                                        <div class="bg-gray-400 text-white p-4 rounded text-center hover:scale-105 transition-transform cursor-default shadow-lg">
+                                            <div class="text-3xl font-serif font-bold mb-1">10%</div>
+                                            <div class="text-[10px] uppercase tracking-widest text-white/80">Cross-Over</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- KPIs (Moved inside Business Page - Simplified & Visualized) -->
+            <section class="py-16 bg-white px-6 md:px-16 lg:px-24 border-t border-gray-200">
+                <div class="max-w-[1200px] mx-auto">
+                    <div class="text-center mb-10">
+                        <h2 class="text-2xl md:text-3xl font-serif">我們如何定義成功？</h2>
+                        <p class="text-sm text-gray-500 mt-2">不只看招生人數，我們更看重 B2B 合作店家的實際體質改善：</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- KPI 1 -->
+                        <div class="p-6 rounded border border-gray-100 bg-gray-50 hover:border-secondary transition-colors text-center group">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-secondary shadow-sm mx-auto mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">
+                                <i class="fas fa-hand-holding-usd text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2 text-gray-800">讓客人花更多</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                透過芳療諮詢，讓原本只做單項服務的客人，願意加購產品與療程，<strong>客單價翻倍</strong>。
+                            </p>
+                        </div>
+
+                        <!-- KPI 2 -->
+                        <div class="p-6 rounded border border-gray-100 bg-gray-50 hover:border-primary transition-colors text-center group">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary shadow-sm mx-auto mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                                <i class="fas fa-comments-dollar text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2 text-gray-800">讓成交變簡單</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                用科學圖表取代話術。經由「身心評估」後的專業建議，客人<strong>買單意願大幅提升</strong>。
+                            </p>
+                        </div>
+
+                        <!-- KPI 3 -->
+                        <div class="p-6 rounded border border-gray-100 bg-gray-50 hover:border-accent transition-colors text-center group">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-accent shadow-sm mx-auto mb-4 group-hover:bg-accent group-hover:text-white transition-colors">
+                                <i class="fas fa-user-check text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2 text-gray-800">讓員工不想走</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                提供國際證照與升遷願景。員工覺得在這裡<strong>有未來、學得到東西</strong>，流動率自然降低。
+                            </p>
+                        </div>
+
+                        <!-- KPI 4 -->
+                        <div class="p-6 rounded border border-gray-100 bg-gray-50 hover:border-gray-400 transition-colors text-center group">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-gray-400 shadow-sm mx-auto mb-4 group-hover:bg-gray-400 group-hover:text-white transition-colors">
+                                <i class="fas fa-layer-group text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-base mb-2 text-gray-800">賺錢路子變多</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">
+                                打破「手停口停」的困境。除了做臉按摩，還能靠<strong>賣精油、開課程</strong>創造被動收入。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: INVEST (Includes Fundraising Only) -->
+        <div id="p-invest" class="page-content">
+            <section class="py-24 bg-white px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center min-h-[80vh]">
+                <div class="max-w-[1200px] w-full">
+                    <h2 class="text-3xl md:text-4xl font-serif mb-16 text-center">募資計畫與結構</h2>
+
+                    <!-- Fundraising Structure (Centered and Enhanced) -->
+                    <div class="bg-[#F9F9F7] p-10 md:p-14 rounded-sm shadow-xl relative overflow-hidden border border-gray-200">
+                        <!-- Background Decoration -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+                        
+                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                            
+                            <!-- Left Column: Fundraising Status -->
+                            <div class="lg:col-span-5 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-gray-200 pb-12 lg:pb-0 lg:pr-12">
+                                <h3 class="text-2xl font-serif mb-8 text-primary">天使輪募資進度</h3>
+                                
+                                <div class="mb-2">
+                                    <div class="flex justify-between items-end mb-2">
+                                        <span class="text-sm text-gray-500 font-bold">已募資 (Raised)</span>
+                                        <span class="text-xs text-accent font-bold bg-white px-2 py-1 border border-accent rounded">達成率 70%</span>
+                                    </div>
+                                    <div class="flex items-baseline mb-4">
+                                        <span class="text-2xl text-primary font-bold mr-2">NT$</span>
+                                        <span class="text-6xl font-serif font-bold text-primary" id="fund-raised-counter">0</span>
+                                        <span class="text-xl text-gray-400 ml-2">/ 500 萬</span>
+                                    </div>
+                                </div>
+
+                                <!-- Progress Bar -->
+                                <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden mb-8 relative shadow-inner">
+                                    <div id="fund-progress-bar" class="h-full bg-gradient-to-r from-primary to-gray-700 w-0 transition-all duration-2000 ease-out rounded-full relative">
+                                        <div class="absolute top-0 right-0 h-full w-full bg-white/20 animate-pulse"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <!-- Share Price (Added) -->
+                                    <div class="bg-white p-4 rounded border border-gray-100 shadow-sm flex justify-between items-center border-l-4 border-gray-800">
+                                        <span class="text-xs text-gray-400 uppercase tracking-widest font-bold">每股面額 (Share Price)</span>
+                                        <span class="text-xl font-bold text-gray-800">NT$ 50,000</span>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="bg-white p-4 rounded border border-gray-100 shadow-sm">
+                                            <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">投後估值 (Post-Money)</p>
+                                            <p class="text-lg font-bold text-secondary">NT$ 2,500萬</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded border border-gray-100 shadow-sm">
+                                            <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">釋出股權</p>
+                                            <p class="text-lg font-bold text-accent">20%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                     <button onclick="openModal()" class="w-full bg-black text-white px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-accent transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex justify-center items-center group">
+                                        索取投資意向書 <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Fund Allocation (Visual Design with Pie Chart) -->
+                            <div class="lg:col-span-7 flex flex-col lg:flex-row items-center justify-center lg:pl-8 gap-8">
+                                <!-- Pie Chart -->
+                                <div class="relative">
+                                    <div class="pie-chart shadow-xl">
+                                        <div class="text-center z-10">
+                                            <span class="text-xs font-bold text-gray-400 block uppercase tracking-widest">Total</span>
+                                            <span class="text-xl font-bold text-primary">Funds</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Legend / Details -->
+                                <div class="flex-1 w-full">
+                                    <h3 class="text-2xl font-serif mb-6 text-primary">資金用途分配</h3>
+                                    
+                                    <div class="space-y-4">
+                                        <!-- Item 1: Campus -->
+                                        <div class="flex items-center justify-between p-3 bg-white rounded border-l-4 border-primary shadow-sm">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-3"><i class="fas fa-building text-xs"></i></div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-gray-800">校區建置與硬體</h4>
+                                                    <p class="text-[10px] text-gray-500">台北旗艦校區、專業設備</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xl font-bold text-primary">40%</span>
+                                        </div>
+
+                                        <!-- Item 2: Marketing -->
+                                        <div class="flex items-center justify-between p-3 bg-white rounded border-l-4 border-secondary shadow-sm">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mr-3"><i class="fas fa-bullhorn text-xs"></i></div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-gray-800">品牌行銷與招生</h4>
+                                                    <p class="text-[10px] text-gray-500">數位廣告、大型招商</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xl font-bold text-secondary">25%</span>
+                                        </div>
+
+                                        <!-- Item 3: R&D -->
+                                        <div class="flex items-center justify-between p-3 bg-white rounded border-l-4 border-accent shadow-sm">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent mr-3"><i class="fas fa-chalkboard-teacher text-xs"></i></div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-gray-800">師資培訓與認證</h4>
+                                                    <p class="text-[10px] text-gray-500">國際講師、授權費</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xl font-bold text-accent">20%</span>
+                                        </div>
+
+                                        <!-- Item 4: Operation -->
+                                        <div class="flex items-center justify-between p-3 bg-white rounded border-l-4 border-gray-400 shadow-sm">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-gray-400/10 flex items-center justify-center text-gray-400 mr-3"><i class="fas fa-coins text-xs"></i></div>
+                                                <div>
+                                                    <h4 class="font-bold text-sm text-gray-800">營運週轉金</h4>
+                                                    <p class="text-[10px] text-gray-500">行政人事、流動資金</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xl font-bold text-gray-400">15%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: TEAM -->
+        <div id="p-team" class="page-content">
+            <section class="py-24 px-6 md:px-16 lg:px-24 bg-white border-t border-gray-200">
+                <div class="max-w-[1600px] mx-auto">
+                    
+                    <!-- Section 1: Core Leadership (Emma & Susan) -->
+                    <div class="mb-24">
+                        <h2 class="text-3xl md:text-4xl font-serif mb-16 text-center">核心領導團隊</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+                            <!-- Emma (Updated Image & Position) -->
+                            <div class="flex flex-col md:flex-row gap-8 items-start group">
+                                <div class="w-48 h-64 flex-shrink-0 overflow-hidden rounded-sm bg-gray-100 relative shadow-lg">
+                                    <!-- Changed to a more centered, high-quality portrait -->
+                                    <!-- Added object-center to fix cropping issues -->
+                                    <img 
+                                        src="emma.jpg" 
+                                        alt="Emma Huang" 
+                                        class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700"
+                                        
+                                    >
+                                    <div class="absolute bottom-0 left-0 bg-primary text-white text-xs px-3 py-1 uppercase tracking-widest font-bold">Founder</div>
+                                </div>
+                                <div>
+                                    <h3 class="text-3xl font-serif mb-2">Emma Huang</h3>
+                                    <p class="text-sm uppercase tracking-widest text-secondary font-bold mb-4">WIB 品牌創辦人</p>
+                                    <p class="text-base text-gray-600 leading-loose mb-6">
+                                        旅居加拿大，化學背景出身。CFA 加拿大聯邦芳療協會認證校長，致力於將西方芳療科學與東方經絡智慧結合，建立標準化教學系統。
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="text-[10px] border border-gray-300 px-2 py-1 rounded text-gray-500">CFA 校長</span>
+                                        <span class="text-[10px] border border-gray-300 px-2 py-1 rounded text-gray-500">IFA 校長</span>
+                                        <span class="text-[10px] border border-gray-300 px-2 py-1 rounded text-gray-500">化學碩士</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Susan (Updated Image & Position) -->
+                            <div class="flex flex-col md:flex-row gap-8 items-start group">
+                                <div class="w-48 h-64 flex-shrink-0 overflow-hidden rounded-sm bg-gray-100 relative shadow-lg">
+                                    <img 
+                                        src="susan.jpg" 
+                                        alt="Susan" 
+                                        class="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700"
+                                        
+                                    >
+                                    <div class="absolute bottom-0 left-0 bg-secondary text-white text-xs px-3 py-1 uppercase tracking-widest font-bold">Principal</div>
+                                </div>
+                                <div>
+                                    <h3 class="text-3xl font-serif mb-2">Susan</h3>
+                                    <p class="text-sm uppercase tracking-widest text-secondary font-bold mb-4">台灣分校校長</p>
+                                    <p class="text-base text-gray-600 leading-loose mb-6">
+                                        30 年美業實戰經驗，台師大 GF-EMBA。專精於 B2B 商業模式落地與連鎖店務管理，協助店家從技術轉型為知識服務。
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="text-[10px] border border-gray-300 px-2 py-1 rounded text-gray-500">營運管理</span>
+                                        <span class="text-[10px] border border-gray-300 px-2 py-1 rounded text-gray-500">商業顧問</span>
+                                        <span class="text-[10px] border border-gray-300 px-2 py-1 rounded text-gray-500">GF-EMBA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Faculty Carousel (Full Width) -->
+                    <div class="mb-24 bg-gray-50 p-10 rounded-sm border border-gray-100">
+                        <div class="flex justify-between items-end mb-8 border-b border-gray-200 pb-4">
+                            <h3 class="text-2xl font-serif">跨領域專業師資團</h3>
+                            <div class="flex gap-2">
+                                <button id="prev-faculty" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors bg-white">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button id="next-faculty" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:bg-primary hover:text-white transition-colors bg-white">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Carousel Container -->
+                        <div id="faculty-carousel" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4">
+                            
+                            <!-- Teacher 1 -->
+                            <div class="min-w-[300px] snap-start bg-white p-6 rounded shadow-sm hover:shadow-md transition-shadow border-t-4 border-transparent hover:border-accent">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Dr. Chun-Ju</h4>
+                                        <span class="text-[10px] text-white bg-accent px-2 py-0.5 rounded-full mb-2 inline-block">生物醫學博士</span>
+                                        <p class="text-xs text-gray-500 leading-relaxed">專攻生理學與精油化學機制，以醫學實證數據解析芳療效益。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 2 -->
+                            <div class="min-w-[300px] snap-start bg-white p-6 rounded shadow-sm hover:shadow-md transition-shadow border-t-4 border-transparent hover:border-accent">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                                        <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1887&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Wan-Ting</h4>
+                                        <span class="text-[10px] text-white bg-accent px-2 py-0.5 rounded-full mb-2 inline-block">諮商心理師</span>
+                                        <p class="text-xs text-gray-500 leading-relaxed">結合心理學與芳香療法，專注於情緒照護與身心評估課程。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 3 -->
+                            <div class="min-w-[300px] snap-start bg-white p-6 rounded shadow-sm hover:shadow-md transition-shadow border-t-4 border-transparent hover:border-accent">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Willow</h4>
+                                        <span class="text-[10px] text-white bg-accent px-2 py-0.5 rounded-full mb-2 inline-block">專業藥師</span>
+                                        <p class="text-xs text-gray-500 leading-relaxed">嚴格把關精油安全性，提供藥物交互作用之專業諮詢。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 4 -->
+                            <div class="min-w-[300px] snap-start bg-white p-6 rounded shadow-sm hover:shadow-md transition-shadow border-t-4 border-transparent hover:border-accent">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Dr. Lin</h4>
+                                        <span class="text-[10px] text-white bg-accent px-2 py-0.5 rounded-full mb-2 inline-block">中醫師</span>
+                                        <p class="text-xs text-gray-500 leading-relaxed">經絡芳療專家，整合東方醫學理論與西方精油應用。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teacher 5 -->
+                            <div class="min-w-[300px] snap-start bg-white p-6 rounded shadow-sm hover:shadow-md transition-shadow border-t-4 border-transparent hover:border-accent">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1964&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">James Chen</h4>
+                                        <span class="text-[10px] text-white bg-accent px-2 py-0.5 rounded-full mb-2 inline-block">物理治療師</span>
+                                        <p class="text-xs text-gray-500 leading-relaxed">針對肌肉骨骼系統，教授復健與舒緩型芳療手技。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                             <!-- Teacher 6 -->
+                            <div class="min-w-[300px] snap-start bg-white p-6 rounded shadow-sm hover:shadow-md transition-shadow border-t-4 border-transparent hover:border-accent">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">Sarah Wu</h4>
+                                        <span class="text-[10px] text-white bg-accent px-2 py-0.5 rounded-full mb-2 inline-block">資深芳療教母</span>
+                                        <p class="text-xs text-gray-500 leading-relaxed">擁有 20 年臨床經驗，IFA/NAHA 雙證照高階導師。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Global Presence (Full Width Map below Faculty) -->
+                    <div class="border border-gray-200 rounded-sm overflow-hidden bg-white shadow-sm">
+                        <div class="p-10 border-b border-gray-100 bg-gray-50">
+                            <h3 class="text-3xl font-serif mb-4 text-center">WIB 全球據點分佈</h3>
+                            <p class="text-sm text-gray-500 max-w-2xl mx-auto text-center">
+                                從加拿大總部出發，WIB 致力於建立無國界的華語芳療教育網絡。
+                            </p>
+                        </div>
+
+                        <!-- Map Container -->
+                        <div class="relative w-full h-[500px] md:h-[600px] bg-white overflow-hidden group">
+                            <!-- Clean SVG Map Background (Clear Color) -->
+                            <div class="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg')] bg-contain bg-center bg-no-repeat opacity-10"></div>
+                            
+                            <!-- Map Markers (Positioned absolutely) -->
+                            
+                            <!-- Canada (HQ) -->
+                            <div class="absolute top-[28%] left-[20%] md:left-[24%] flex flex-col items-center hover:z-10 cursor-pointer group/marker">
+                                <div class="relative flex items-center justify-center w-6 h-6">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-4 w-4 bg-red-600 border-2 border-white shadow-md"></span>
+                                </div>
+                                <div class="mt-2 bg-white border border-gray-200 px-4 py-2 rounded shadow-xl text-center min-w-[140px] opacity-0 group-hover/marker:opacity-100 transition-opacity duration-300 absolute top-6 z-20">
+                                    <span class="block text-sm font-bold text-primary">Canada (HQ)</span>
+                                    <span class="block text-[10px] text-gray-500 font-bold">國際認證總部</span>
+                                </div>
+                            </div>
+
+                            <!-- Taiwan (Branch) -->
+                            <div class="absolute top-[40%] left-[82%] md:left-[78%] flex flex-col items-center hover:z-10 cursor-pointer group/marker z-10">
+                                <div class="relative flex items-center justify-center w-8 h-8">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-5 w-5 bg-accent border-2 border-white shadow-md"></span>
+                                </div>
+                                <div class="mt-2 bg-white border border-gray-200 px-4 py-2 rounded shadow-xl text-center min-w-[150px] opacity-100 absolute top-8 z-20">
+                                    <span class="block text-base font-bold text-primary">Taiwan Branch</span>
+                                    <span class="block text-xs text-accent font-bold">華語師資培訓中心</span>
+                                </div>
+                            </div>
+
+                            <!-- China -->
+                            <div class="absolute top-[35%] left-[78%] md:left-[75%] flex flex-col items-center group/marker cursor-pointer">
+                                <span class="w-3 h-3 bg-gray-600 rounded-full border-2 border-white shadow-sm hover:bg-primary transition-colors"></span>
+                                <span class="mt-1 text-xs font-bold text-gray-500 bg-white/90 px-1 rounded shadow-sm">Shanghai</span>
+                            </div>
+
+                            <!-- Hong Kong -->
+                            <div class="absolute top-[43%] left-[79%] md:left-[76%] flex flex-col items-center group/marker cursor-pointer">
+                                <span class="w-3 h-3 bg-gray-600 rounded-full border-2 border-white shadow-sm hover:bg-primary transition-colors"></span>
+                                <span class="mt-1 text-xs font-bold text-gray-500 bg-white/90 px-1 rounded shadow-sm">Hong Kong</span>
+                            </div>
+
+                            <!-- Malaysia -->
+                            <div class="absolute top-[55%] left-[76%] md:left-[73%] flex flex-col items-center group/marker cursor-pointer">
+                                <span class="w-3 h-3 bg-gray-600 rounded-full border-2 border-white shadow-sm hover:bg-primary transition-colors"></span>
+                                <span class="mt-1 text-xs font-bold text-gray-500 bg-white/90 px-1 rounded shadow-sm">Malaysia</span>
+                            </div>
+                            
+                            <!-- Singapore -->
+                            <div class="absolute top-[58%] left-[77%] md:left-[74%] flex flex-col items-center group/marker cursor-pointer">
+                                <span class="w-3 h-3 bg-gray-600 rounded-full border-2 border-white shadow-sm hover:bg-primary transition-colors"></span>
+                                <span class="mt-1 text-xs font-bold text-gray-500 bg-white/90 px-1 rounded shadow-sm">Singapore</span>
+                            </div>
+                        </div>
+
+                        <!-- Locations List (Footer Style) -->
+                        <div class="bg-white p-8 border-t border-gray-200">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+                                <div>
+                                    <h4 class="font-bold text-sm text-primary mb-1"><i class="fas fa-map-marker-alt text-red-500 mr-2"></i>北美總部</h4>
+                                    <p class="text-xs text-gray-500">Toronto, Canada</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-primary mb-1"><i class="fas fa-map-marker-alt text-accent mr-2"></i>台灣分校</h4>
+                                    <p class="text-xs text-gray-500">Taipei, Taiwan</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-primary mb-1">大中華區</h4>
+                                    <p class="text-xs text-gray-500">Shanghai, Hong Kong</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-primary mb-1">東南亞</h4>
+                                    <p class="text-xs text-gray-500">Kuala Lumpur, Singapore</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-28 text-center border-t border-gray-100 pt-16">
+                        <button onclick="openModal()" class="text-4xl md:text-6xl font-serif hover:text-secondary transition-colors duration-500 hover:scale-105 transform inline-block">
+                            Let's Talk.
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F9F9F7] py-12 px-6 md:px-12 border-t border-gray-200 mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-gray-400">
+            <div class="mb-4 md:mb-0">
+                &copy; 2024 WIB International. All Rights Reserved.
+            </div>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-black transition-colors">Instagram</a>
+                <a href="#" class="hover:text-black transition-colors">Facebook</a>
+                <a href="#" class="hover:text-black transition-colors">Linkedin</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Form (Scroll Fix Applied) -->
+    <div id="contact-modal" class="modal hidden fixed inset-0 z-[60] overflow-y-auto">
+        <!-- Wrapper for scrolling and centering -->
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            
+            <!-- Backdrop -->
+            <div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+            
+            <!-- Modal Content -->
+            <div class="modal-content relative transform overflow-hidden rounded-sm bg-white text-left shadow-xl transition-all sm:my-8 w-full max-w-lg p-8 md:p-12">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors z-10">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                
+                <h3 class="text-2xl font-serif mb-2">Get in Touch</h3>
+                <p class="text-sm text-gray-500 mb-8">留下您的資訊，我們將盡快與您聯繫。</p>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('感謝您的填寫！我們會盡快聯繫您。'); closeModal();">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Name</label>
+                        <input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors" placeholder="您的姓名" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Phone</label>
+                        <input type="tel" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors" placeholder="聯絡電話" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email</label>
+                        <input type="email" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors" placeholder="電子信箱" required>
+                    </div>
+                    
+                    <!-- Dropdown Selection -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Cooperation Mode</label>
+                        <div class="relative">
+                            <select class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors bg-transparent appearance-none cursor-pointer text-gray-700" required>
+                                <option value="" disabled selected>請選擇您感興趣的合作模式...</option>
+                                <option value="training">B2B 企業內訓 / 員工送訓</option>
+                                <option value="consultation">美容 SPA / 醫美 療程顧問</option>
+                                <option value="product">產品經銷 / OEM 代工</option>
+                                <option value="invest">投資意向 / 股權認購</option>
+                                <option value="course">個人進修 / 證照課程</option>
+                                <option value="other">其他合作提案</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-400">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Memo -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Memo (Optional)</label>
+                        <textarea class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-black transition-colors h-20 resize-none" placeholder="備註事項 (例如：方便聯繫時間)"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-black text-white py-4 text-xs uppercase tracking-widest hover:bg-gray-800 transition-colors mt-4">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            once: true,
+            duration: 1000,
+            easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+            offset: 50
+        });
+
+        // SPA Navigation Logic
+        function switchPage(pageId, element) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update Active Nav State
+            if (element) {
+                const navBtns = document.querySelectorAll('.nav-btn');
+                navBtns.forEach(btn => btn.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Close mobile menu if open
+            if (isMenuOpen) {
+                isMenuOpen = false;
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.add('opacity-0');
+                setTimeout(() => menu.classList.add('hidden'), 500);
+                document.body.style.overflow = 'auto';
+            }
+
+            // Refresh AOS animations
+            setTimeout(() => {
+                AOS.refresh();
+            }, 100);
+        }
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        btn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menu.classList.remove('hidden');
+                setTimeout(() => menu.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('opacity-0');
+                setTimeout(() => menu.classList.add('hidden'), 500);
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Modal Logic
+        function openModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fundraising Animation Logic (Only runs if element exists on current "page")
+        function initFundraisingAnimation() {
+            const counterElement = document.getElementById('fund-raised-counter'); // UPDATED ID
+            const progressBar = document.getElementById('fund-progress-bar'); // UPDATED ID
+            
+            if (!counterElement) return;
+
+            let hasAnimated = false;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasAnimated) {
+                        hasAnimated = true;
+                        
+                        // Animate Progress Bar to 70% (3.5M / 5M)
+                        if(progressBar) {
+                            progressBar.style.width = '70%';
+                        }
+
+                        // Animate Number Counter
+                        const target = 350; // 350萬
+                        const duration = 2000; // 2 seconds
+                        const start = 0;
+                        const startTime = performance.now();
+
+                        function updateCounter(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            
+                            // Easing function for smooth effect
+                            const ease = 1 - Math.pow(1 - progress, 3); 
+                            
+                            const current = Math.floor(start + (target - start) * ease);
+                            counterElement.innerText = current.toLocaleString();
+
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            }
+                        }
+
+                        requestAnimationFrame(updateCounter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const fundSection = document.getElementById('p-invest'); // Observe the page wrapper or section
+            if (fundSection) {
+                observer.observe(fundSection);
+            }
+        }
+
+        // Faculty Carousel Button Logic (Simple Scroll)
+        function initFacultyCarousel() {
+            const carousel = document.getElementById('faculty-carousel');
+            const prevBtn = document.getElementById('prev-faculty');
+            const nextBtn = document.getElementById('next-faculty');
+
+            if (!carousel || !prevBtn || !nextBtn) return;
+
+            // Scroll amount (approx card width)
+            const scrollAmount = 300; 
+
+            nextBtn.onclick = () => {
+                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            };
+
+            prevBtn.onclick = () => {
+                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initFundraisingAnimation();
+            initFacultyCarousel();
+        });
+        
+        // Hook into switchPage to re-trigger animation check if needed
+        const originalSwitchPage = window.switchPage;
+        window.switchPage = function(pageId, element) {
+            originalSwitchPage(pageId, element);
+            if (pageId === 'p-invest') {
+                setTimeout(initFundraisingAnimation, 100); 
+            }
+            if (pageId === 'p-team') {
+                setTimeout(initFacultyCarousel, 100); // Re-init carousel on page switch
+            }
+        }
+    </script>
+</body>
+</html>
